@@ -1,0 +1,205 @@
+
+# Q1. Print Alternate Elements of a List
+
+print("\n--- Question 1 ---")
+
+numbers = list(map(int, input("Enter list elements separated by space: ").split()))
+
+print("Alternate elements:", numbers[::2])
+
+
+# Q2. Reverse a List Without Using reverse()
+
+print("\n--- Question 2 ---")
+
+numbers = list(map(int, input("Enter list elements separated by space: ").split()))
+
+reversed_list = numbers[::-1]
+
+print("Reversed list:", reversed_list)
+
+
+# Q3. Find Largest Number Without Using max()
+
+print("\n--- Question 3 ---")
+
+numbers = list(map(int, input("Enter list elements separated by space: ").split()))
+
+largest = numbers[0]
+
+for num in numbers:
+    if num > largest:
+        largest = num
+
+print("Largest number:", largest)
+
+
+# Q4. Rotate List Elements to the Left
+
+print("\n--- Question 4 ---")
+
+numbers = list(map(int, input("Enter list elements separated by space: ").split()))
+
+if len(numbers) > 0:
+    first = numbers[0]
+    numbers = numbers[1:] + [first]
+
+print("Rotated list:", numbers)
+
+
+# Q5. Delete a Given Word From a String
+
+print("\n--- Question 5 ---")
+
+sentence = input("Enter a string: ")
+word = input("Enter word to delete: ")
+
+words = sentence.split()
+new_words = []
+
+for w in words:
+    if w != word:
+        new_words.append(w)
+
+print("Updated string:", " ".join(new_words))
+
+
+# Q6. Convert Date From mm/dd/yyyy to Month Day, Year
+
+print("\n--- Question 6 ---")
+
+from datetime import datetime
+
+date = input("Enter date (mm/dd/yyyy): ")
+
+date_object = datetime.strptime(date, "%m/%d/%Y")
+
+formatted_date = date_object.strftime("%B %d, %Y")
+
+print("Formatted date:", formatted_date)
+
+
+# Q7. Capitalize First Character of Every Word
+
+print("\n--- Question 7 ---")
+
+def capitalize_words(text):
+    return text.title()
+
+sentence = input("Enter a sentence: ")
+
+print("Capitalized sentence:", capitalize_words(sentence))
+
+
+# Q8. Find Sum of Each Row of a Matrix
+
+print("\n--- Question 8 ---")
+
+m = int(input("Enter number of rows: "))
+n = int(input("Enter number of columns: "))
+
+matrix = []
+
+for i in range(m):
+    row = list(map(int, input("Enter row elements: ").split()))
+    matrix.append(row)
+
+for i in range(m):
+    row_sum = 0
+
+    for j in range(n):
+        row_sum += matrix[i][j]
+
+    print("Sum of row", i + 1, "=", row_sum)
+
+
+# Q9. Add Two Matrices
+
+print("\n--- Question 9 ---")
+
+m = int(input("Enter number of rows: "))
+n = int(input("Enter number of columns: "))
+
+print("Enter first matrix:")
+
+A = []
+
+for i in range(m):
+    row = list(map(int, input().split()))
+    A.append(row)
+
+print("Enter second matrix:")
+
+B = []
+
+for i in range(m):
+    row = list(map(int, input().split()))
+    B.append(row)
+
+result = []
+
+for i in range(m):
+    row = []
+
+    for j in range(n):
+        row.append(A[i][j] + B[i][j])
+
+    result.append(row)
+
+print("Addition of matrices:")
+
+for row in result:
+    print(row)
+
+
+# Q10. Multiply Two Matrices
+
+print("\n--- Question 10 ---")
+
+r1 = int(input("Enter rows of first matrix: "))
+c1 = int(input("Enter columns of first matrix: "))
+
+print("Enter first matrix:")
+
+A = []
+
+for i in range(r1):
+    row = list(map(int, input().split()))
+    A.append(row)
+
+r2 = int(input("Enter rows of second matrix: "))
+c2 = int(input("Enter columns of second matrix: "))
+
+print("Enter second matrix:")
+
+B = []
+
+for i in range(r2):
+    row = list(map(int, input().split()))
+    B.append(row)
+
+if c1 == r2:
+
+    result = []
+
+    for i in range(r1):
+        row = []
+
+        for j in range(c2):
+            total = 0
+
+            for k in range(c1):
+                total += A[i][k] * B[k][j]
+
+            row.append(total)
+
+        result.append(row)
+
+    print("Multiplication of matrices:")
+
+    for row in result:
+        print(row)
+
+else:
+    print("Matrix multiplication is not possible.")
+
