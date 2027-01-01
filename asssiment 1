@@ -1,0 +1,68 @@
+##question 1##
+import math
+
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return math.pi * self.radius * self.radius
+
+    def perimeter(self):
+        return 2 * math.pi * self.radius
+
+
+c = Circle(5)
+
+print("Area of Circle:", c.area())
+print("Perimeter of Circle:", c.perimeter())
+
+##question 2##
+from datetime import date
+
+class Person:
+    def __init__(self, name, country, dob):
+        self.name = name
+        self.country = country
+        self.dob = dob
+
+    def calculate_age(self):
+        today = date.today()
+        age = today.year - self.dob.year
+
+        if (today.month, today.day) < (self.dob.month, self.dob.day):
+            age -= 1
+
+        return age
+
+
+p = Person("Ali", "Pakistan", date(2005, 5, 10))
+
+print("Name:", p.name)
+print("Country:", p.country)
+print("Age:", p.calculate_age())
+
+##question3##
+class Calculator:
+
+    def add(self, a, b):
+        return a + b
+
+    def subtract(self, a, b):
+        return a - b
+
+    def multiply(self, a, b):
+        return a * b
+
+    def divide(self, a, b):
+        if b == 0:
+            return "Cannot divide by zero"
+        return a / b
+
+
+calc = Calculator()
+
+print("Addition:", calc.add(10, 5))
+print("Subtraction:", calc.subtract(10, 5))
+print("Multiplication:", calc.multiply(10, 5))
+print("Division:", calc.divide(10, 5))
