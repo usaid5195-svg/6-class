@@ -1,0 +1,102 @@
+# Question 1: Multilevel Inheritance
+
+# Grandfather class
+class Grandfather:
+    def grandfather_method(self):
+        print("This is Grandfather class")
+
+# Father class
+class Father(Grandfather):
+    def father_method(self):
+        print("This is Father class")
+
+# Son class
+class Son(Father):
+    def son_method(self):
+        print("This is Son class")
+
+
+# Create Son object
+obj = Son()
+
+# Access all three methods
+obj.grandfather_method()
+obj.father_method()
+obj.son_method()
+
+# Question 2: Multiple Inheritance
+
+# Camera parent class
+class Camera:
+    def take_photo(self):
+        print("Camera is taking a photo")
+
+# Phone parent class
+class Phone:
+    def make_call(self):
+        print("Phone is making a call")
+
+# SmartPhone child class
+class SmartPhone(Camera, Phone):
+    def use_smartphone(self):
+        print("SmartPhone is working")
+
+
+# Create object
+obj = SmartPhone()
+
+# Access parent and child methods
+obj.take_photo()
+obj.make_call()
+obj.use_smartphone()
+
+# Question 3: Inheritance using super()
+
+# Parent class
+class BankAccount:
+
+    def __init__(self, account_holder, balance):
+        self.account_holder = account_holder
+        self.balance = balance
+
+# Child class
+class SavingsAccount(BankAccount):
+
+    def __init__(self, account_holder, balance, interest_rate):
+        super().__init__(account_holder, balance)
+        self.interest_rate = interest_rate
+
+    def display(self):
+        print("Account Holder:", self.account_holder)
+        print("Balance:", self.balance)
+        print("Interest Rate:", self.interest_rate, "%")
+
+
+# Create object
+account = SavingsAccount("Ahmed", 50000, 5)
+
+# Display information
+account.display()
+
+# Question 4: Employee and Manager
+
+# Parent class
+class Employee:
+
+    def calculate_salary(self):
+        return 30000
+
+# Child class
+class Manager(Employee):
+
+    def calculate_salary(self):
+        salary = super().calculate_salary()
+        bonus = 10000
+        return salary + bonus
+
+
+# Create object
+manager = Manager()
+
+# Display salary
+print("Manager Salary:", manager.calculate_salary())
